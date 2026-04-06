@@ -1,0 +1,23 @@
+const int pH_Pin = A0;  // ADC pin for pH sensor
+float voltage = 0;
+float pHValue = 0;
+// Calibration constants (depends on your sensor)
+float voltageAtPH7 = 1.65;  // voltage corresponding to pH 7
+float slope = -0.18;        // approximate slope V/pH (adjust with calibration)
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+  Serial.println("pH Sensor Testing with ESP8266");
+}
+
+void loop() {
+  int analogValue = analogRead(pH_Pin);  // read 0-1023
+  voltage = analogValue * (3.3 / 1023.0); // convert to voltage
+  pHValue = 7 + (voltage - voltageAtPH7) / slope; // convert voltage to pH
+  Serial.print("Voltage: ");
+  Serial.print(voltage, 2);
+  Serial.print(" V, pH: ");
+  Serial.println(pHValue, 2);
+  
+  delay(1000);
+}
